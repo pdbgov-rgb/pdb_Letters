@@ -1,0 +1,6 @@
+{
+  "name": "PDB Letter Register",
+  "description": "AI-powered official letter scanning, multilingual OCR, English/Tamil translation, and Google Sheets letter register for the Palmyrah Development Board, Sri Lanka.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
