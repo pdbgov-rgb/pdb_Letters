@@ -137,12 +137,16 @@ export default function App() {
       (signedInUser, accessToken) => {
         setUser(signedInUser);
         setToken(accessToken);
+        setAuthNotice(null);
         setNeedsAuth(false);
         setIsCheckingAuth(false);
       },
-      () => {
+      (errorMessage) => {
         setUser(null);
         setToken(null);
+        if (errorMessage) {
+          setAuthNotice(errorMessage);
+        }
         setNeedsAuth(true);
         setIsCheckingAuth(false);
       }
@@ -160,16 +164,13 @@ export default function App() {
     setIsLoggingIn(true);
     setAuthNotice(null);
     try {
-      const result = await googleSignIn();
-      setUser(result.user);
-      setToken(result.accessToken);
-      setNeedsAuth(false);
+      // Redirects the browser tab to Google Sign-In (avoids iPhone Safari popup blockers)
+      await googleSignIn();
     } catch (err) {
       console.error('Sign in failed:', err);
       setAuthNotice(
-        'Sign-in was cancelled or blocked. Please allow pop-ups and grant Google Sheets permission to continue.'
+        'Sign-in could not be started. Please check your connection and try again.'
       );
-    } finally {
       setIsLoggingIn(false);
     }
   };
